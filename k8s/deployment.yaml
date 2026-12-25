@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment          # "Please keep some copies of my app running"
+metadata:
+  name: hello
+spec:
+  replicas: 2             # how many copies
+  selector:
+    matchLabels:
+      app: hello
+  template:
+    metadata:
+      labels:
+        app: hello        # the name sticker on each copy
+    spec:
+      containers:
+        - name: hello
+          image: hello:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: GREETING
+              value: "Hello"

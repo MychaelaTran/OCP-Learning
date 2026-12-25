@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service             # one steady phone number for all the copies
+metadata:
+  name: hello
+spec:
+  selector:
+    app: hello            # send calls to anything with this sticker
+  ports:
+    - port: 8080
+      targetPort: 8080
