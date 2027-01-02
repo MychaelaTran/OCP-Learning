@@ -1,4 +1,4 @@
-# My OCP notes (lessons 0 to 3)
+# My OCP notes (lessons 0 to 4)
 
 ## The big picture
 - **Docker** packs a program and everything it needs into a "lunchbox".
@@ -67,5 +67,41 @@ docker run -d --name hello -p 5000:8080 -e GREETING=Howdy hello:v1
 - `name is already in use`: that container already exists. `docker rm -f NAME` first.
 - `docker ps` only looks. It never stops anything.
 
+## Lesson 4: Kubernetes (2027-01-01, on my Windows PC)
+
+### On Windows
+- Open **Docker Desktop** to turn Docker on. No `source env.sh`, `./start.sh` or `./stop.sh`.
+- The Linux computer is **WSL 2** (Colima does that job on my Mac).
+
+### Words
+| Word | Meaning |
+|---|---|
+| Cluster | The whole school the robot looks after |
+| Node | A classroom: a computer in the cluster |
+| Control plane | The manager: takes requests, decides, keeps watching |
+| Pod | A desk holding my running container |
+| Deployment | My plan: "keep this many copies running" |
+| Label | A sticker on a Pod, like `app: hello` |
+| `kind` | Builds a practice cluster inside Docker |
+| `kubectl` | How I talk to the cluster |
+
+### Commands
+| Command | What it does |
+|---|---|
+| `kind create cluster --name learn` | Make the practice cluster |
+| `kind load docker-image hello:v1 --name learn` | Hand my image to the cluster |
+| `kubectl get nodes` | List the computers |
+| `kubectl get pods` | List my app's copies |
+| `kubectl apply -f k8s/deployment.yaml` | Hand over my plan |
+| `kubectl scale deployment hello --replicas=4` | Ask for 4 copies |
+| `kubectl delete pod NAME` | Delete one Pod |
+| `kubectl delete pod -l app=hello` | Delete every Pod with that sticker |
+
+### Things that tripped me up
+- `get nodes` shows computers, `get pods` shows my app.
+- In `scale deployment hello`, `hello` is the Deployment's `name`, not the `app: hello` label.
+- `-l` searches by label, not by Pod name.
+- A deleted Pod can take about 30 seconds to go, and may show `Error`. The replacement starts right away.
+
 ## Next
-Lesson 4: Kubernetes.
+Lesson 5: Services.
